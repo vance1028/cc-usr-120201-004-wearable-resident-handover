@@ -1,0 +1,137 @@
+{
+  "scenarioId": "wearable-resident-handover-case-a",
+  "capturedAt": "2026-11-30T10:00:00.000Z",
+  "description": "居家看护腕带资料包的本地合成消息，结论需由项目运行时产生。",
+  "devices": [
+    {
+      "id": "wearable-resident-handover-dev-01",
+      "kind": "care_wearable",
+      "hardwareEpoch": "hw-1",
+      "registeredAt": "2026-11-29T08:00:00.000Z"
+    },
+    {
+      "id": "wearable-resident-handover-dev-02",
+      "kind": "care_wearable",
+      "hardwareEpoch": "hw-2",
+      "registeredAt": "2026-11-29T08:05:00.000Z"
+    }
+  ],
+  "policies": [
+    {
+      "policyId": "wearable-resident-handover-policy-a",
+      "version": "v1",
+      "kind": "resident_plan",
+      "issuedAt": "2026-11-30T08:00:00.000Z",
+      "target": "group-a",
+      "payload": {
+        "mode": "normal",
+        "limit": 40
+      }
+    },
+    {
+      "policyId": "wearable-resident-handover-policy-b",
+      "version": "v2",
+      "kind": "custody_epoch",
+      "issuedAt": "2026-11-30T08:30:00.000Z",
+      "target": "group-a",
+      "payload": {
+        "mode": "restricted",
+        "limit": 28
+      }
+    },
+    {
+      "policyId": "wearable-resident-handover-policy-c",
+      "version": "v1",
+      "kind": "self_test_only",
+      "issuedAt": "2026-11-30T08:45:00.000Z",
+      "target": "device-01",
+      "payload": {
+        "reason": "synthetic-boundary"
+      }
+    }
+  ],
+  "events": [
+    {
+      "eventId": "evt-001",
+      "messageId": "msg-001",
+      "deviceId": "wearable-resident-handover-dev-01",
+      "type": "help_opened",
+      "sequence": 1,
+      "observedAt": "2026-11-30T08:10:00.000Z",
+      "receivedAt": "2026-11-30T08:10:03.000Z",
+      "payload": {
+        "actor": "alpha",
+        "policyVersion": "v1"
+      }
+    },
+    {
+      "eventId": "evt-002",
+      "messageId": "msg-002",
+      "deviceId": "wearable-resident-handover-dev-01",
+      "type": "activity_sampled",
+      "sequence": 2,
+      "observedAt": "2026-11-30T08:20:00.000Z",
+      "receivedAt": "2026-11-30T09:05:00.000Z",
+      "payload": {
+        "value": 18,
+        "unit": "synthetic"
+      }
+    },
+    {
+      "eventId": "evt-003",
+      "messageId": "msg-003",
+      "deviceId": "wearable-resident-handover-dev-02",
+      "type": "custody_returned",
+      "sequence": 1,
+      "observedAt": "2026-11-30T08:35:00.000Z",
+      "receivedAt": "2026-11-30T08:35:02.000Z",
+      "payload": {
+        "policyVersion": "v2",
+        "result": "observed"
+      }
+    },
+    {
+      "eventId": "evt-004",
+      "messageId": "msg-002",
+      "deviceId": "wearable-resident-handover-dev-01",
+      "type": "activity_sampled",
+      "sequence": 2,
+      "observedAt": "2026-11-30T08:20:00.000Z",
+      "receivedAt": "2026-11-30T09:07:00.000Z",
+      "payload": {
+        "value": 18,
+        "unit": "synthetic",
+        "forwardedBy": "relay-b"
+      }
+    },
+    {
+      "eventId": "evt-005",
+      "messageId": "msg-005",
+      "deviceId": "wearable-resident-handover-dev-02",
+      "type": "custody_issued",
+      "sequence": 2,
+      "observedAt": "2026-11-30T08:50:00.000Z",
+      "receivedAt": "2026-11-30T08:50:05.000Z",
+      "payload": {
+        "reason": "synthetic-transition"
+      }
+    },
+    {
+      "eventId": "evt-006",
+      "messageId": "msg-006",
+      "deviceId": "wearable-resident-handover-dev-01",
+      "type": "plan_ack",
+      "sequence": 3,
+      "observedAt": "2026-11-30T09:00:00.000Z",
+      "receivedAt": "2026-11-30T09:10:00.000Z",
+      "payload": {
+        "state": "reported",
+        "policyVersion": "v1"
+      }
+    }
+  ],
+  "contractNotes": [
+    "合成资料不含真实健康信息；求助与普通活动使用不同保留语义。",
+    "所有标识、时间、数值和事件均为本地合成资料。"
+  ]
+}
