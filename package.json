@@ -8,6 +8,9 @@
   },
   "scripts": {
     "validate": "node src/validate-fixture.mjs fixtures/scenario.json",
+    "validate:handover": "node src/validate-handover.mjs",
+    "demo": "node src/demo.mjs",
+    "start": "node src/server.mjs",
     "test": "node --test"
   }
 }
