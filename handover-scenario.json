@@ -1,0 +1,98 @@
+{
+  "contract": {
+    "originalCall": "E1",
+    "borrower": "B",
+    "oldResident": "A",
+    "newResident": "B",
+    "spareCount": 1,
+    "issueWindow": [
+      19,
+      24
+    ],
+    "fallbackWindow": [
+      25,
+      29
+    ],
+    "witnessCredential": "session-A"
+  },
+  "before": [
+    {
+      "at": 15,
+      "kind": "call-started",
+      "object": "bracelet-A",
+      "subject": "E1"
+    },
+    {
+      "at": 17,
+      "kind": "device-offline",
+      "object": "bracelet-A",
+      "subject": "A"
+    },
+    {
+      "at": 19,
+      "kind": "physical-cabinet-received",
+      "object": "bracelet-A",
+      "subject": "cab"
+    },
+    {
+      "at": 20,
+      "kind": "borrower-arrived",
+      "object": "cab",
+      "subject": "B"
+    }
+  ],
+  "branches": [
+    [
+      {
+        "at": 21,
+        "kind": "witness-continuation-received",
+        "object": "caretaker-2",
+        "subject": "E1"
+      },
+      {
+        "at": 22,
+        "kind": "actual-wipe-verified",
+        "object": "bracelet-A",
+        "subject": "cab"
+      },
+      {
+        "at": 23,
+        "kind": "new-binding-applied",
+        "object": "bracelet-A",
+        "subject": "B"
+      },
+      {
+        "at": 25,
+        "kind": "case-receipt",
+        "object": "family-A",
+        "subject": "E1"
+      }
+    ],
+    [
+      {
+        "at": 21,
+        "kind": "wait-for-device-proof",
+        "object": "bracelet-A",
+        "subject": "E1"
+      },
+      {
+        "at": 22,
+        "kind": "later-borrow-accepted",
+        "object": "cab",
+        "subject": "B"
+      },
+      {
+        "at": 24,
+        "kind": "last-call-read-back",
+        "object": "bracelet-A",
+        "subject": "E1"
+      },
+      {
+        "at": 25,
+        "kind": "new-binding-applied",
+        "object": "bracelet-A",
+        "subject": "B"
+      }
+    ]
+  ]
+}

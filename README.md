@@ -5,3 +5,7 @@
 `fixtures/scenario.json` 包含设备、策略和按设备观察时间记录的消息；`docs/message-contract.md` 说明字段语义；`src/fixture-validator.mjs` 与测试只检查资料结构，不替业务系统作状态判断。合成事件只描述观测事实，不预先给出业务处理结论。
 
 运行 `npm test` 可验证资料完整性，运行 `npm run validate` 可查看指定场景的结构校验结果。项目不需要下载第三方依赖。
+
+## 补充合成办理示例
+
+handover-scenario.json 提供两个共享 before 的合成回放，branches 每次单独使用。kind 对应值班岗或设备实际来件，时间以同一演练时钟记录。家属确认事项可转交和值班腕带真正交出分别取证。新住户已接受借用时，仍不能提前拿到旧人的设置；保留旧机用于求助核对会占掉这一份可用设备。
