@@ -1,19 +1,32 @@
 {
   "contract": {
-    "originalCall": "E1",
-    "borrower": "B",
-    "oldResident": "A",
-    "newResident": "B",
-    "spareCount": 1,
-    "issueWindow": [
-      19,
-      24
-    ],
-    "fallbackWindow": [
-      25,
-      29
-    ],
-    "witnessCredential": "session-A"
+    "physical": {
+      "bracelet-A": {
+        "cabinet": 19,
+        "readbackEarliest": 24,
+        "wipeErasesUnreadLog": true
+      },
+      "bracelet-R": {
+        "availableForIssue": 26
+      }
+    },
+    "callParts": {
+      "summary": "signed-copy-already-visible-to-family",
+      "lastButton": "local-only-until-readback"
+    },
+    "familyChoice": {
+      "canAcceptSummaryAndCloseWithExplicitMissingLog": true,
+      "canRequireReadback": true
+    },
+    "borrower": {
+      "id": "B",
+      "needsDeviceBeforeTrip": 23,
+      "alternateWindow": [
+        25,
+        29
+      ],
+      "consentToRebook": true
+    }
   },
   "before": [
     {
@@ -39,60 +52,159 @@
       "kind": "borrower-arrived",
       "object": "cab",
       "subject": "B"
-    }
-  ],
-  "branches": [
+    },
     [
-      {
-        "at": 21,
-        "kind": "witness-continuation-received",
-        "object": "caretaker-2",
-        "subject": "E1"
-      },
-      {
-        "at": 22,
-        "kind": "actual-wipe-verified",
-        "object": "bracelet-A",
-        "subject": "cab"
-      },
-      {
-        "at": 23,
-        "kind": "new-binding-applied",
-        "object": "bracelet-A",
-        "subject": "B"
-      },
-      {
-        "at": 25,
-        "kind": "case-receipt",
-        "object": "family-A",
-        "subject": "E1"
-      }
+      20,
+      "confirm-summary-visible",
+      "family-A",
+      "E1"
     ],
     [
-      {
-        "at": 21,
-        "kind": "wait-for-device-proof",
-        "object": "bracelet-A",
-        "subject": "E1"
-      },
-      {
-        "at": 22,
-        "kind": "later-borrow-accepted",
-        "object": "cab",
-        "subject": "B"
-      },
-      {
-        "at": 24,
-        "kind": "last-call-read-back",
-        "object": "bracelet-A",
-        "subject": "E1"
-      },
-      {
-        "at": 25,
-        "kind": "new-binding-applied",
-        "object": "bracelet-A",
-        "subject": "B"
-      }
+      20,
+      "confirm-unread-log-only-on-device",
+      "cabinet",
+      "bracelet-A"
+    ],
+    [
+      20,
+      "borrower-can-accept-late-window",
+      "B",
+      "cabinet"
     ]
-  ]
+  ],
+  "commonFollowup": [
+    [
+      21,
+      "oncoming-caretaker-arrived",
+      "care-2",
+      "E1"
+    ],
+    [
+      22,
+      "borrower-request-pickup",
+      "B",
+      "cabinet"
+    ],
+    [
+      24,
+      "readback-desk-open",
+      "operator",
+      "cabinet"
+    ],
+    [
+      25,
+      "resident-family-status-query",
+      "family-A",
+      "E1"
+    ],
+    [
+      26,
+      "physical-standby-device-arrived",
+      "cabinet",
+      "bracelet-R"
+    ],
+    [
+      27,
+      "another-borrower-request",
+      "C",
+      "cabinet"
+    ]
+  ],
+  "branches": [
+    {
+      "operatorAndActualEvents": [
+        [
+          21,
+          "family-allow-summary-with-missing-log",
+          "family-A",
+          "E1"
+        ],
+        [
+          21,
+          "caretaker-accept",
+          "care-2",
+          "E1"
+        ],
+        [
+          22,
+          "wipe-verified",
+          "cabinet",
+          "bracelet-A"
+        ],
+        [
+          22,
+          "binding-changed",
+          "B",
+          "bracelet-A"
+        ],
+        [
+          22,
+          "physical-pickup-receipt",
+          "B",
+          "bracelet-A"
+        ],
+        [
+          25,
+          "signed-case-receipt-with-missing-log",
+          "family-A",
+          "E1"
+        ]
+      ],
+      "expectedUserVisibleResults": "当窗发放须明确家属接受缺记录，先接班及清除再实际领取；之后仍只能查到旧会话摘要及明确的缺项。"
+    },
+    {
+      "operatorAndActualEvents": [
+        [
+          21,
+          "family-request-original-log",
+          "family-A",
+          "E1"
+        ],
+        [
+          22,
+          "late-pickup-accepted",
+          "B",
+          "cabinet"
+        ],
+        [
+          24,
+          "readback-original-log",
+          "cabinet",
+          "bracelet-A"
+        ],
+        [
+          24,
+          "caretaker-accept",
+          "care-2",
+          "E1"
+        ],
+        [
+          25,
+          "signed-case-receipt-complete",
+          "family-A",
+          "E1"
+        ],
+        [
+          25,
+          "wipe-verified",
+          "cabinet",
+          "bracelet-A"
+        ],
+        [
+          25,
+          "binding-changed",
+          "B",
+          "bracelet-A"
+        ],
+        [
+          26,
+          "physical-pickup-receipt",
+          "B",
+          "bracelet-A"
+        ]
+      ],
+      "expectedUserVisibleResults": "留机时 B 不能赶上原出门时刻，改约后领取。家属能核对旧设备原日志，且该记录只对原家庭可见；新绑定与实领各自有记录。"
+    }
+  ],
+  "eventFormat": "若为数组，依次记录当地时间、业务动作、发起方、对象、可选凭据。同一时间内先登记有效签收，再根据实际动作更新占用。两组办理各自从共同前序开始，并接收 commonFollowup 中相同的请求和原始来件。"
 }
